@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 255, 0.9),
+            rgba(232, 232, 232, 0.8)
+        ),
+        linear-gradient(135deg, #f5f5f5 0%, #dedede 45%, #c0c0c0 100%);
+    background-attachment: fixed;
+}
+
+#root {
+    background-color: #1c1c1e;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive calculator container */
+.calculator-container {
+    width: min(28rem, 90vw);
+    aspect-ratio: 9 / 16;
+    max-height: 90vh;
+    padding: clamp(1rem, 3vh, 1.5rem);
+}
+
+@media (min-width: 1024px) {
+    .calculator-container {
+        width: min(32rem, 28vw);
+        max-height: 90vh;
+    }
+}
+
+@media (max-width: 768px) {
+    html,
+    body,
+    #root {
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+    .calculator-container {
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+        border-radius: 0;
+        padding: clamp(0.75rem, 2vh, 1rem);
+    }
+}
+
+.dark body {
+    background: #1c1c1e; /* Using the calc-dark color defined in tailwind.config.js */
+}
